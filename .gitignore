@@ -5,5 +5,10 @@
 __pycache__/
 *.py[cod]
 
+# Archivos temporales
+*.log
+.pytest_cache/
+.DS_Store
+
 # Reportes generados localmente
 reporte_validacion.txt
