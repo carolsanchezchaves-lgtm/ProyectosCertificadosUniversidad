@@ -1,0 +1,9 @@
+# Entorno virtual (no se sube a GitHub)
+.venv/
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+
+# Reportes generados localmente
+reporte_validacion.txt

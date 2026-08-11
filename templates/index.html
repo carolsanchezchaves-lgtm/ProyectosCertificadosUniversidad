@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- SALÓN (frontend): solo muestra lo que la Cocina (app.py) preparó.
+     No calcula ni decide nada: colores y textos vienen de Jinja2. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Horizonte — Sistema de Certificados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <!-- Encabezado: azul marino con texto dorado (estilo AGENTS.md). -->
+    <header class="encabezado">
+        <h1>Academia Horizonte</h1>
+        <p>Sistema de Certificados — Cohortes de programas técnicos</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- CONTADORES: los calcula la Cocina (conteos), aquí solo se muestran. -->
+        <section class="contadores">
+            <div class="tarjeta tarjeta-aprobacion">
+                <span class="tarjeta-numero">{{ conteos["Aprobación"] }}</span>
+                <span class="tarjeta-etiqueta">Certificados de Aprobación</span>
+            </div>
+            <div class="tarjeta tarjeta-participacion">
+                <span class="tarjeta-numero">{{ conteos["Participación"] }}</span>
+                <span class="tarjeta-etiqueta">Certificados de Participación</span>
+            </div>
+            <div class="tarjeta tarjeta-sin-certificado">
+                <span class="tarjeta-numero">{{ conteos["Sin certificado"] }}</span>
+                <span class="tarjeta-etiqueta">Estudiantes sin certificado</span>
+            </div>
+        </section>
+
+        <!-- FILTRO POR PROGRAMA: la Cocina recibe ?programa= y filtra la tabla. -->
+        <section class="filtro">
+            <form method="get" action="/">
+                <label for="programa">Filtrar por programa:</label>
+                <select name="programa" id="programa">
+                    <option value="">Todos los programas</option>
+                    {% for programa in programas %}
+                    <option value="{{ programa }}" {% if programa == filtro %}selected{% endif %}>
+                        {{ programa }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Filtrar</button>
+                {% if filtro %}
+                <a class="quitar-filtro" href="/">Quitar filtro</a>
+                {% endif %}
+            </form>
+        </section>
+
+        <!-- TABLA DE RESULTADOS: fila con color según el tipo de certificado. -->
+        <section class="tabla-seccion">
+            <h2>Resultados por estudiante</h2>
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Identificación</th>
+                        <th>Nombre</th>
+                        <th>Programa</th>
+                        <th>Módulos</th>
+                        <th>Promedio</th>
+                        <th>Asistencia</th>
+                        <th>Certificado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- BUCLE de Jinja2: una fila por estudiante, con color por tipo. -->
+                    {% for fila in filas %}
+                    <tr class="fila-{{ 'aprobacion' if fila.certificado == 'Aprobación' else
+                                         'participacion' if fila.certificado == 'Participación' else
+                                         'sin-certificado' }}">
+                        <td>{{ fila.identificacion }}</td>
+                        <td>{{ fila.nombre }}</td>
+                        <td>{{ fila.programa }}</td>
+                        <td>{{ fila.modulos }}</td>
+                        <td>{{ fila.promedio_txt }}</td>
+                        <td>{{ fila.asistencia_txt }}</td>
+                        <td><span class="insignia">{{ fila.certificado }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p class="nota-tabla">
+                Mostrando {{ filas|length }} de {{ total_estudiantes }} estudiantes.
+            </p>
+        </section>
+
+        <!-- INCONSISTENCIAS: las 2 anomalías reales + nota de política. -->
+        <section class="inconsistencias">
+            <h2>Inconsistencias detectadas</h2>
+
+            <h3>1. Estudiantes del maestro sin ninguna evaluación
+                ({{ inconsistencias.sin_evaluaciones|length }})</h3>
+            {% if inconsistencias.sin_evaluaciones %}
+            <ul>
+                {% for est in inconsistencias.sin_evaluaciones %}
+                <li>
+                    {{ est.identificacion }} — {{ est.nombre }} [{{ est.programa }}]
+                    <span class="etiqueta-alerta">sin evaluaciones</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="sin-anomalias">(ninguno)</p>
+            {% endif %}
+
+            <h3>2. Identificaciones en evaluaciones que no están en el maestro
+                ({{ inconsistencias.sin_maestro|length }})</h3>
+            {% if inconsistencias.sin_maestro %}
+            <ul>
+                {% for huerfano in inconsistencias.sin_maestro %}
+                <li>
+                    {{ huerfano.identificacion }} — {{ huerfano.filas }} filas en evaluaciones
+                    <span class="etiqueta-alerta">sin estudiante en el maestro</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="sin-anomalias">(ninguna)</p>
+            {% endif %}
+
+            <h3>3. Nota de política</h3>
+            <p>{{ inconsistencias.nota_politica }}</p>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Academia Horizonte · Datos de ejemplo en Insumos/ · {{ total_estudiantes }} estudiantes procesados</p>
+    </footer>
+
+</body>
+</html>

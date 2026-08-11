@@ -1,0 +1,226 @@
+/* estilos.css — SALÓN: Academia Horizonte en azul marino y dorado. */
+
+/* Ladrillo: VARIABLES de CSS con los colores de la marca. */
+:root {
+    --azul-marino: #0f1f3d;
+    --azul-marino-claro: #1d3260;
+    --dorado: #d4af37;
+    --dorado-claro: #f0d97a;
+    --verde: #1e8e3e;
+    --azul: #1a6fb5;
+    --rojo: #c0392b;
+    --fondo: #f4f6fa;
+    --texto: #22303f;
+}
+
+/* Ladrillo: estilo base de la página (fuente, color de fondo). */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* ---------- Encabezado (azul marino con dorado) ---------- */
+.encabezado {
+    background: var(--azul-marino);
+    color: var(--dorado);
+    text-align: center;
+    padding: 28px 16px;
+    border-bottom: 4px solid var(--dorado);
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.encabezado p {
+    margin: 6px 0 0;
+    color: var(--dorado-claro);
+}
+
+/* ---------- Contenedor general ---------- */
+.contenedor {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* ---------- Contadores ---------- */
+.contadores {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.tarjeta {
+    flex: 1 1 220px;
+    border-radius: 8px;
+    padding: 18px 20px;
+    text-align: center;
+    color: #ffffff;
+    border-left: 6px solid var(--dorado);
+    box-shadow: 0 2px 6px rgba(15, 31, 61, 0.15);
+}
+
+.tarjeta-aprobacion { background: var(--verde); }
+.tarjeta-participacion { background: var(--azul); }
+.tarjeta-sin-certificado { background: var(--rojo); }
+
+.tarjeta-numero {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.tarjeta-etiqueta {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.95rem;
+}
+
+/* ---------- Filtro ---------- */
+.filtro {
+    background: #ffffff;
+    border: 1px solid #d7dee8;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+}
+
+.filtro label {
+    font-weight: bold;
+}
+
+.filtro select,
+.filtro button {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #b8c2d0;
+}
+
+.filtro button {
+    background: var(--azul-marino);
+    color: var(--dorado);
+    border-color: var(--azul-marino);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filtro button:hover {
+    background: var(--azul-marino-claro);
+}
+
+.quitar-filtro {
+    margin-left: 12px;
+    color: var(--azul);
+}
+
+/* ---------- Tabla ---------- */
+.tabla-seccion h2,
+.inconsistencias h2 {
+    color: var(--azul-marino);
+    border-bottom: 2px solid var(--dorado);
+    padding-bottom: 6px;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 31, 61, 0.12);
+}
+
+.tabla th {
+    background: var(--azul-marino);
+    color: var(--dorado);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+}
+
+.tabla td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e3e8f0;
+    font-size: 0.95rem;
+}
+
+/* Color de toda la fila según el tipo de certificado (viene de Jinja2). */
+.fila-aprobacion { background: #eaf6ee; }
+.fila-participacion { background: #eaf2fb; }
+.fila-sin-certificado { background: #fbeceb; }
+
+.fila-aprobacion .insignia { background: var(--verde); }
+.fila-participacion .insignia { background: var(--azul); }
+.fila-sin-certificado .insignia { background: var(--rojo); }
+
+.insignia {
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.nota-tabla {
+    font-size: 0.85rem;
+    color: #5b6b7d;
+    margin-top: 10px;
+}
+
+/* ---------- Inconsistencias ---------- */
+.inconsistencias {
+    background: #ffffff;
+    border: 1px solid #e8d9a0;
+    border-left: 6px solid var(--dorado);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 28px;
+}
+
+.inconsistencias h3 {
+    color: var(--azul-marino);
+    margin: 18px 0 6px;
+}
+
+.inconsistencias ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.inconsistencias li {
+    margin: 4px 0;
+}
+
+.etiqueta-alerta {
+    background: #fdecea;
+    color: var(--rojo);
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+}
+
+.sin-anomalias {
+    color: #5b6b7d;
+    font-style: italic;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    text-align: center;
+    color: #5b6b7d;
+    font-size: 0.85rem;
+    padding: 20px 0 28px;
+}
