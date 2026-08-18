@@ -25,6 +25,10 @@ body {
     color: var(--texto);
 }
 
+.login-body {
+    min-height: 100vh;
+}
+
 /* ---------- Encabezado (azul marino con dorado) ---------- */
 .encabezado {
     background: var(--azul-marino);
@@ -50,6 +54,114 @@ body {
     max-width: 1100px;
     margin: 24px auto;
     padding: 0 16px;
+}
+
+.mensajes-sistema {
+    margin-bottom: 12px;
+}
+
+.mensaje {
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.mensaje-error {
+    background: #fdecea;
+    color: #8e2b1e;
+    border-color: #f5c9c2;
+}
+
+.mensaje-ok {
+    background: #e9f6ec;
+    color: #1e6a33;
+    border-color: #cbe7d2;
+}
+
+/* ---------- Barra de sesión ---------- */
+.barra-sesion {
+    background: #ffffff;
+    border: 1px solid #d7dee8;
+    border-left: 6px solid var(--dorado);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.barra-sesion p {
+    margin: 0;
+}
+
+.barra-sesion button {
+    background: var(--azul-marino);
+    color: var(--dorado);
+    border: 1px solid var(--azul-marino);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.barra-sesion button:hover {
+    background: var(--azul-marino-claro);
+}
+
+/* ---------- Panel admin ---------- */
+.panel-admin {
+    background: #ffffff;
+    border: 1px solid #d7dee8;
+    border-left: 6px solid var(--azul-marino);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+}
+
+.panel-admin h2 {
+    color: var(--azul-marino);
+    margin: 0;
+}
+
+.panel-admin p {
+    margin: 8px 0 12px;
+    color: #5b6b7d;
+}
+
+.form-admin {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+}
+
+.form-admin label {
+    font-weight: bold;
+    color: var(--azul-marino);
+}
+
+.form-admin input {
+    padding: 8px 10px;
+    border: 1px solid #b8c2d0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.form-admin button {
+    padding: 9px 12px;
+    border: 1px solid var(--azul-marino);
+    border-radius: 6px;
+    background: var(--azul-marino);
+    color: var(--dorado);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-admin button:hover {
+    background: var(--azul-marino-claro);
 }
 
 /* ---------- Contadores ---------- */
@@ -223,4 +335,88 @@ body {
     color: #5b6b7d;
     font-size: 0.85rem;
     padding: 20px 0 28px;
+}
+
+/* ---------- Login ---------- */
+.login-contenedor {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.login-tarjeta {
+    background: #ffffff;
+    border: 1px solid #d7dee8;
+    border-top: 5px solid var(--dorado);
+    border-radius: 10px;
+    padding: 22px 20px;
+    box-shadow: 0 3px 10px rgba(15, 31, 61, 0.12);
+}
+
+.login-tarjeta h2 {
+    margin: 0;
+    color: var(--azul-marino);
+}
+
+.login-texto {
+    margin: 8px 0 18px;
+    color: #5b6b7d;
+}
+
+.login-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-formulario label {
+    font-weight: bold;
+    color: var(--azul-marino);
+}
+
+.login-formulario input {
+    padding: 9px 10px;
+    border: 1px solid #b8c2d0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.login-formulario button {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--azul-marino);
+    border-radius: 6px;
+    font-weight: bold;
+    background: var(--azul-marino);
+    color: var(--dorado);
+    cursor: pointer;
+}
+
+.login-formulario button:hover {
+    background: var(--azul-marino-claro);
+}
+
+.login-alerta {
+    background: #fdecea;
+    color: #8e2b1e;
+    border: 1px solid #f5c9c2;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+
+.login-alerta p {
+    margin: 4px 0;
+}
+
+@media (max-width: 680px) {
+    .barra-sesion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-admin {
+        grid-template-columns: 1fr;
+    }
 }

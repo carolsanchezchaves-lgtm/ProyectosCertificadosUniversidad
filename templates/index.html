@@ -18,6 +18,42 @@
 
     <main class="contenedor">
 
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+        <section class="mensajes-sistema">
+            {% for categoria, mensaje in mensajes %}
+            <p class="mensaje {{ 'mensaje-ok' if categoria == 'ok' else 'mensaje-error' }}">{{ mensaje }}</p>
+            {% endfor %}
+        </section>
+        {% endif %}
+        {% endwith %}
+
+        <section class="barra-sesion">
+            <p>
+                Sesión activa: <strong>{{ usuario_correo }}</strong>
+                (rol: <strong>{{ usuario_rol }}</strong>)
+            </p>
+            <form method="post" action="{{ url_for('logout') }}">
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </section>
+
+        {% if usuario_rol == "admin" %}
+        <section class="panel-admin">
+            <h2>Administración de accesos</h2>
+            <p>Como administrador, puedes crear un usuario normal con correo y contraseña.</p>
+            <form method="post" action="{{ url_for('crear_usuario_normal') }}" class="form-admin">
+                <label for="correo_nuevo">Correo del usuario normal</label>
+                <input id="correo_nuevo" name="correo_nuevo" type="email" required>
+
+                <label for="contrasena_nueva">Contraseña temporal</label>
+                <input id="contrasena_nueva" name="contrasena_nueva" type="password" minlength="8" required>
+
+                <button type="submit">Crear acceso</button>
+            </form>
+        </section>
+        {% endif %}
+
         <!-- CONTADORES: los calcula la Cocina (conteos), aquí solo se muestran. -->
         <section class="contadores">
             <div class="tarjeta tarjeta-aprobacion">

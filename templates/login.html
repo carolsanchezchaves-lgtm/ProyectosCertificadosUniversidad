@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso — Academia Horizonte</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="login-body">
+
+    <header class="encabezado">
+        <h1>Academia Horizonte</h1>
+        <p>Sistema de Certificados</p>
+    </header>
+
+    <main class="login-contenedor">
+        <section class="login-tarjeta">
+            <h2>Iniciar sesión</h2>
+            <p class="login-texto">Ingresa tu correo y contraseña para continuar.</p>
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+            <div class="login-alerta" role="alert">
+                {% for categoria, mensaje in mensajes %}
+                <p>{{ mensaje }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% if sin_usuarios %}
+            <div class="login-alerta" role="alert">
+                <p>No hay usuarios configurados en el servidor.</p>
+                <p>Define la variable <strong>USUARIOS_APP_JSON</strong> para habilitar el acceso.</p>
+            </div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('login') }}" class="login-formulario">
+                <label for="correo">Correo</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" required>
+
+                <label for="contrasena">Contraseña</label>
+                <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+
+                <button type="submit">Entrar</button>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>
